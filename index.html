@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EchoRealm — Create Together</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div id="loading-screen" class="hidden">
+    <div class="loader-content">
+      <div class="loader-ring"></div>
+      <h1 class="loader-title">EchoRealm</h1>
+      <p class="loader-subtitle">Creating your world...</p>
+      <div class="loader-tips">
+        <span id="loading-tip">Entering the Central Hub Plaza...</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="game-container">
+    <!-- Three.js canvas renders here -->
+    <div id="world-canvas"></div>
+
+    <!-- HUD Overlay -->
+    <div id="hud">
+      <div id="top-bar">
+        <div class="top-left">
+          <span class="logo">✦ EchoRealm</span>
+          <span id="district-label" class="badge">Central Hub</span>
+        </div>
+        <div class="top-center">
+          <div id="player-count" class="badge">👤 0 online</div>
+        </div>
+        <div class="top-right">
+          <button id="btn-studio" class="btn-icon" title="Open Studio (Ctrl+E)">&#9998;</button>
+          <button id="btn-missions" class="btn-icon" title="Missions">&#9733;</button>
+          <button id="btn-menu" class="btn-icon" title="Menu">&#9776;</button>
+        </div>
+      </div>
+
+      <!-- Chat -->
+      <div id="chat-container">
+        <div id="chat-messages"></div>
+        <div id="chat-input-area">
+          <input type="text" id="chat-input" placeholder="Chat (Enter to send)..." maxlength="200" />
+        </div>
+      </div>
+
+      <!-- Controls hint -->
+      <div id="controls-hint">
+        <span>WASD Move • Mouse Look • E Studio • T Chat • Shift Run</span>
+      </div>
+    </div>
+
+    <!-- Studio Panel (slides in from right) -->
+    <div id="studio-panel">
+      <div id="studio-header">
+        <div class="studio-title">
+          <span class="logo">&#9998; Gaming Studio</span>
+        </div>
+        <div class="studio-tabs">
+          <button class="studio-tab active" data-tab="html">HTML</button>
+          <button class="studio-tab" data-tab="css">CSS</button>
+          <button class="studio-tab" data-tab="js">JS</button>
+          <button class="studio-tab" data-tab="preview">Preview</button>
+        </div>
+        <div class="studio-actions">
+          <button id="btn-inject" class="btn-primary" title="Inject code into the world">✦ Inject to World</button>
+          <button id="btn-save" class="btn-secondary" title="Save project">💾 Save</button>
+          <button id="btn-load" class="btn-secondary" title="Load project">📂 Load</button>
+          <button id="btn-close-studio" class="btn-icon-close" title="Close Studio">&times;</button>
+        </div>
+      </div>
+      <div id="studio-body">
+        <div id="studio-editor"></div>
+        <div id="studio-preview" class="hidden">
+          <iframe id="preview-frame" sandbox="allow-scripts allow-modals allow-same-origin"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Missions Panel -->
+    <div id="missions-panel" class="side-panel hidden">
+      <div class="panel-header">
+        <h2>✦ Creative Missions</h2>
+        <button class="btn-icon-close" id="btn-close-missions">&times;</button>
+      </div>
+      <div id="missions-list"></div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notification-area"></div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="login-modal" class="modal">
+    <div class="modal-content">
+      <h1>Welcome to EchoRealm</h1>
+      <p class="modal-subtitle">Create. Code. Connect. A world built by you.</p>
+      <form id="login-form">
+        <input type="text" id="username-input" placeholder="Choose your username" maxlength="20" required />
+        <input type="color" id="color-input" value="#ff6b9d" />
+        <label for="color-input" class="color-label">Avatar color</label>
+        <button type="submit" class="btn-primary btn-large">Enter the Realm</button>
+      </form>
+      <p class="modal-footnote">By entering, you agree to be kind and creative.</p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
